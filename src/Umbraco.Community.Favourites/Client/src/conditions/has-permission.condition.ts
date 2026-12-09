@@ -21,7 +21,9 @@ export default class HasPermissionCondition
   extends UmbConditionBase<HasPermissionConditionConfig>
   implements UmbExtensionCondition
 {
+  #host: UmbControllerHost;
   #hasVerb = false;
+  #loadStarted = false;
   // Undefined until the preference has loaded, so opted-out users never see a flash of enabled actions
   // that would fire requests the server rejects with 403
   #optedIn: boolean | undefined;
@@ -36,17 +38,28 @@ export default class HasPermissionCondition
     args: UmbConditionControllerArguments<HasPermissionConditionConfig>,
   ) {
     super(host, args);
+    this.#host = host;
 
     this.consumeContext(UMB_CURRENT_USER_CONTEXT, (context) => {
       this.observe(context?.fallbackPermissions, (permissions) => {
         this.#hasVerb = permissions?.includes(FAVOURITES_USE_PERMISSION_VERB) ?? false;
         this.#update();
+        this.#loadPreference();
       });
     });
 
     window.addEventListener(FAVOURITES_PREFERENCE_CHANGED_EVENT, this.#onPreferenceChanged);
+  }
 
-    getFavouritesPreference(host).then((preference) => {
+  // Only worth asking once we know the user's group grants Favourites at all
+  #loadPreference() {
+    if (!this.#hasVerb || this.#loadStarted) {
+      return;
+    }
+
+    this.#loadStarted = true;
+
+    getFavouritesPreference(this.#host).then((preference) => {
       // A change event that arrived while the lookup was in flight is newer than this result, so keep it.
       // A failed lookup leaves the condition unpermitted rather than guessing.
       if (this.#optedIn === undefined && preference) {
