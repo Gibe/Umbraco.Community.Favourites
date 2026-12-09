@@ -22,7 +22,9 @@ export default class HasPermissionCondition
   implements UmbExtensionCondition
 {
   #hasVerb = false;
-  #optedIn = true;
+  // Undefined until the preference has loaded, so opted-out users never see a flash of enabled actions
+  // that would fire requests the server rejects with 403
+  #optedIn: boolean | undefined;
 
   #onPreferenceChanged = (event: Event) => {
     this.#optedIn = (event as CustomEvent<FavouritesPreference>).detail.enabled;
@@ -42,16 +44,20 @@ export default class HasPermissionCondition
       });
     });
 
-    getFavouritesPreference(host).then((preference) => {
-      this.#optedIn = preference.enabled;
-      this.#update();
-    });
-
     window.addEventListener(FAVOURITES_PREFERENCE_CHANGED_EVENT, this.#onPreferenceChanged);
+
+    getFavouritesPreference(host).then((preference) => {
+      // A change event that arrived while the lookup was in flight is newer than this result, so keep it.
+      // A failed lookup leaves the condition unpermitted rather than guessing.
+      if (this.#optedIn === undefined && preference) {
+        this.#optedIn = preference.enabled;
+        this.#update();
+      }
+    });
   }
 
   #update() {
-    this.permitted = this.#hasVerb && this.#optedIn;
+    this.permitted = this.#hasVerb && this.#optedIn === true;
   }
 
   override destroy() {

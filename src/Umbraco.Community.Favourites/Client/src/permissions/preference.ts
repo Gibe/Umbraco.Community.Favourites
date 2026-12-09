@@ -14,8 +14,10 @@ export interface FavouritesPreference {
   key?: string;
 }
 
-export async function getFavouritesPreference(host: UmbControllerHost): Promise<FavouritesPreference> {
-  const { data } = await tryExecute(
+// Resolves to undefined when the lookup fails, so callers can tell "couldn't read it" apart from
+// "read it and there is no entry" (which means the user hasn't opted out)
+export async function getFavouritesPreference(host: UmbControllerHost): Promise<FavouritesPreference | undefined> {
+  const { data, error } = await tryExecute(
     host,
     UserDataService.getUserData({
       query: {
@@ -26,7 +28,11 @@ export async function getFavouritesPreference(host: UmbControllerHost): Promise<
     }),
   );
 
-  const entry = data?.items?.[0];
+  if (error || !data) {
+    return undefined;
+  }
+
+  const entry = data.items?.[0];
   return {
     enabled: entry?.value?.toLowerCase() !== "false",
     key: entry?.key,
@@ -38,23 +44,24 @@ export async function setFavouritesPreference(
   enabled: boolean,
   key?: string,
 ): Promise<FavouritesPreference | undefined> {
-  const value = enabled ? "true" : "false";
+  // We choose the key when creating, so we always know it without having to read the entry back
+  const entryKey = key ?? crypto.randomUUID();
   const body = {
+    key: entryKey,
     group: FAVOURITES_USER_DATA_GROUP,
     identifier: FAVOURITES_USER_DATA_ENABLED_IDENTIFIER,
-    value,
+    value: enabled ? "true" : "false",
   };
 
   const { error } = key
-    ? await tryExecute(host, UserDataService.putUserData({ body: { ...body, key } }))
+    ? await tryExecute(host, UserDataService.putUserData({ body }))
     : await tryExecute(host, UserDataService.postUserData({ body }));
 
   if (error) {
     return undefined;
   }
 
-  // Re-read so we pick up the key of a newly created entry
-  const preference = await getFavouritesPreference(host);
+  const preference: FavouritesPreference = { enabled, key: entryKey };
   window.dispatchEvent(new CustomEvent(FAVOURITES_PREFERENCE_CHANGED_EVENT, { detail: preference }));
   return preference;
 }

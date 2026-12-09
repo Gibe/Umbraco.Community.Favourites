@@ -1,5 +1,5 @@
 import "./constants-CR0UO4gL.js";
-import { n as e, t } from "./preference-6Z1OtKK6.js";
+import { n as e, t } from "./preference-CAgKj1kr.js";
 import { t as n } from "./decorate-BJVyhdRd.js";
 import { UMB_CURRENT_USER_CONTEXT as r } from "@umbraco-cms/backoffice/current-user";
 import { LitElement as i, css as a, customElement as o, html as s, nothing as c, state as l } from "@umbraco-cms/backoffice/external/lit";
@@ -16,17 +16,17 @@ var d = class extends u(i) {
 		});
 	}
 	async #e(t) {
-		let n = t.target.checked;
+		let n = t.target, r = this._preference?.enabled ?? !0;
 		this._saving = !0;
-		let r = await e(this, n, this._preference?.key);
-		this._preference = r || { ...this._preference ?? { enabled: !0 } }, this._saving = !1;
+		let i = await e(this, n.checked, this._preference?.key);
+		i ? this._preference = i : n.checked = r, this._saving = !1;
 	}
 	render() {
 		return !this._hasVerb || !this._preference ? c : s`
       <uui-box headline="Favourites">
         <uui-toggle
           label="Enable Favourites"
-          ?checked=${this._preference.enabled}
+          .checked=${this._preference.enabled}
           ?disabled=${this._saving}
           @change=${this.#e}
         >
@@ -50,4 +50,4 @@ var f = d;
 //#endregion
 export { f as default };
 
-//# sourceMappingURL=profile-app.element-BVK5Cxsj.js.map
+//# sourceMappingURL=profile-app.element-CWSLz3ct.js.map

@@ -34,15 +34,17 @@ export default class FavouritesProfileAppElement extends UmbElementMixin(LitElem
   }
 
   async #onToggle(event: Event) {
-    const checked = (event.target as HTMLInputElement).checked;
+    const toggle = event.target as HTMLInputElement;
+    const previous = this._preference?.enabled ?? true;
     this._saving = true;
 
-    const updated = await setFavouritesPreference(this, checked, this._preference?.key);
+    const updated = await setFavouritesPreference(this, toggle.checked, this._preference?.key);
     if (updated) {
       this._preference = updated;
     } else {
-      // Save failed, so snap the toggle back to what is actually stored
-      this._preference = { ...(this._preference ?? { enabled: true }) };
+      // Save failed. The user already flipped the control, and Lit won't touch a binding whose value hasn't
+      // changed, so put the control back to what is actually stored explicitly
+      toggle.checked = previous;
     }
 
     this._saving = false;
@@ -58,7 +60,7 @@ export default class FavouritesProfileAppElement extends UmbElementMixin(LitElem
       <uui-box headline="Favourites">
         <uui-toggle
           label="Enable Favourites"
-          ?checked=${this._preference.enabled}
+          .checked=${this._preference.enabled}
           ?disabled=${this._saving}
           @change=${this.#onToggle}
         >

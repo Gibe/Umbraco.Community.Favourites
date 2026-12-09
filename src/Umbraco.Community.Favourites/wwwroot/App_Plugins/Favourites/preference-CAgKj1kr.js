@@ -3,30 +3,33 @@ import { UserDataService as r } from "@umbraco-cms/backoffice/external/backend-a
 import { tryExecute as i } from "@umbraco-cms/backoffice/resources";
 //#region src/permissions/preference.ts
 async function a(n) {
-	let { data: a } = await i(n, r.getUserData({ query: {
+	let { data: a, error: o } = await i(n, r.getUserData({ query: {
 		groups: [t],
 		identifiers: [e],
 		take: 1
-	} })), o = a?.items?.[0];
+	} }));
+	if (o || !a) return;
+	let s = a.items?.[0];
 	return {
-		enabled: o?.value?.toLowerCase() !== "false",
-		key: o?.key
+		enabled: s?.value?.toLowerCase() !== "false",
+		key: s?.key
 	};
 }
-async function o(o, s, c) {
-	let l = {
+async function o(a, o, s) {
+	let c = s ?? crypto.randomUUID(), l = {
+		key: c,
 		group: t,
 		identifier: e,
-		value: s ? "true" : "false"
-	}, { error: u } = c ? await i(o, r.putUserData({ body: {
-		...l,
-		key: c
-	} })) : await i(o, r.postUserData({ body: l }));
+		value: o ? "true" : "false"
+	}, { error: u } = s ? await i(a, r.putUserData({ body: l })) : await i(a, r.postUserData({ body: l }));
 	if (u) return;
-	let d = await a(o);
+	let d = {
+		enabled: o,
+		key: c
+	};
 	return window.dispatchEvent(new CustomEvent(n, { detail: d })), d;
 }
 //#endregion
 export { o as n, a as t };
 
-//# sourceMappingURL=preference-6Z1OtKK6.js.map
+//# sourceMappingURL=preference-CAgKj1kr.js.map

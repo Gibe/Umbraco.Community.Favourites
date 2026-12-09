@@ -90,7 +90,7 @@ var t = [{
 		name: "Favourites Has Permission Condition",
 		alias: "Favourites.Condition.HasPermission",
 		type: "condition",
-		api: () => import("./has-permission.condition-C7Izd1Xt.js")
+		api: () => import("./has-permission.condition-C-HY3z7g.js")
 	}
 ], s = [{
 	type: "workspaceAction",
@@ -125,7 +125,7 @@ var t = [{
 	type: "userProfileApp",
 	alias: "Favourites.UserProfileApp.Toggle",
 	name: "Favourites User Profile App",
-	element: () => import("./profile-app.element-BVK5Cxsj.js"),
+	element: () => import("./profile-app.element-CWSLz3ct.js"),
 	weight: 100,
 	meta: {
 		label: "Favourites",
