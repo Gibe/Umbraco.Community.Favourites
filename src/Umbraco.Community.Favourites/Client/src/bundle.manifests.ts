@@ -6,6 +6,7 @@ import { manifests as entityactions } from "./entityactions/manifest.js";
 import { manifests as conditions } from "./conditions/manifest.js";
 import { manifests as workspaceactions } from "./workspaceactions/manifest.js";
 import { manifests as permissions } from "./permissions/manifest.js";
+import { manifests as profile } from "./profile/manifest.js";
 
 // Job of the bundle is to collate all the manifests from different parts of the extension and load other manifests
 // We load this bundle from umbraco-package.json
@@ -18,4 +19,5 @@ export const manifests: Array<UmbExtensionManifest> = [
   ...conditions,
   ...workspaceactions,
   ...permissions,
+  ...profile,
 ];
