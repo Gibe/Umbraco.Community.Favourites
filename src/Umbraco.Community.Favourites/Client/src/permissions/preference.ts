@@ -14,9 +14,25 @@ export interface FavouritesPreference {
   key?: string;
 }
 
+// One lookup is shared by every condition and the profile panel (there can be a dozen instances at once),
+// and kept up to date by our own saves. The page reloads on login, so it can't outlive the current user.
+let cachedPreference: Promise<FavouritesPreference | undefined> | undefined;
+
 // Resolves to undefined when the lookup fails, so callers can tell "couldn't read it" apart from
 // "read it and there is no entry" (which means the user hasn't opted out)
-export async function getFavouritesPreference(host: UmbControllerHost): Promise<FavouritesPreference | undefined> {
+export function getFavouritesPreference(host: UmbControllerHost): Promise<FavouritesPreference | undefined> {
+  cachedPreference ??= readFavouritesPreference(host).then((preference) => {
+    if (!preference) {
+      // Don't cache a failure, so the next caller gets to retry
+      cachedPreference = undefined;
+    }
+    return preference;
+  });
+
+  return cachedPreference;
+}
+
+async function readFavouritesPreference(host: UmbControllerHost): Promise<FavouritesPreference | undefined> {
   const { data, error } = await tryExecute(
     host,
     UserDataService.getUserData({
@@ -62,6 +78,15 @@ export async function setFavouritesPreference(
   }
 
   const preference: FavouritesPreference = { enabled, key: entryKey };
+  cachedPreference = Promise.resolve(preference);
+
   window.dispatchEvent(new CustomEvent(FAVOURITES_PREFERENCE_CHANGED_EVENT, { detail: preference }));
+
+  if (enabled) {
+    // The favourite-state conditions may have evaluated while opted out, when the API was returning 403,
+    // so they need to look again or an already-favourited document would show "Favourite" instead of "Unfavourite"
+    window.dispatchEvent(new CustomEvent("favourites-updated"));
+  }
+
   return preference;
 }

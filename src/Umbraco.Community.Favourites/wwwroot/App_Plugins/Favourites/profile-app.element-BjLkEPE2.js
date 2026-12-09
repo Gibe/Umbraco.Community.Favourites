@@ -1,5 +1,5 @@
 import "./constants-CR0UO4gL.js";
-import { n as e, t } from "./preference-CAgKj1kr.js";
+import { n as e, t } from "./preference-BZAa12lq.js";
 import { t as n } from "./decorate-BJVyhdRd.js";
 import { UMB_CURRENT_USER_CONTEXT as r } from "@umbraco-cms/backoffice/current-user";
 import { LitElement as i, css as a, customElement as o, html as s, nothing as c, state as l } from "@umbraco-cms/backoffice/external/lit";
@@ -50,4 +50,4 @@ var f = d;
 //#endregion
 export { f as default };
 
-//# sourceMappingURL=profile-app.element-CWSLz3ct.js.map
+//# sourceMappingURL=profile-app.element-BjLkEPE2.js.map
