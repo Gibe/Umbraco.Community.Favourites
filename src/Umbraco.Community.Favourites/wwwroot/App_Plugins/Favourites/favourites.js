@@ -1,4 +1,4 @@
-import { t as e } from "./constants-DoKlF_Gs.js";
+import { i as e } from "./constants-CR0UO4gL.js";
 //#region src/entrypoints/manifest.ts
 var t = [{
 	name: "Favourites Entrypoint",
@@ -90,7 +90,7 @@ var t = [{
 		name: "Favourites Has Permission Condition",
 		alias: "Favourites.Condition.HasPermission",
 		type: "condition",
-		api: () => import("./has-permission.condition-6Rd-XAAj.js")
+		api: () => import("./has-permission.condition-C-HY3z7g.js")
 	}
 ], s = [{
 	type: "workspaceAction",
@@ -121,7 +121,17 @@ var t = [{
 		label: "Favourites",
 		description: "Allow the user to add, remove and view their favourites"
 	}
-}], l = [
+}], l = [{
+	type: "userProfileApp",
+	alias: "Favourites.UserProfileApp.Toggle",
+	name: "Favourites User Profile App",
+	element: () => import("./profile-app.element-CWSLz3ct.js"),
+	weight: 100,
+	meta: {
+		label: "Favourites",
+		pathname: "favourites"
+	}
+}], u = [
 	...t,
 	...n,
 	...r,
@@ -129,9 +139,10 @@ var t = [{
 	...a,
 	...o,
 	...s,
-	...c
+	...c,
+	...l
 ];
 //#endregion
-export { l as manifests };
+export { u as manifests };
 
 //# sourceMappingURL=favourites.js.map
