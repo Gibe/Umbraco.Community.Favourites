@@ -9,6 +9,7 @@ public interface IFavouritesRepository
     void AddFavourite(Guid userKey, Guid nodeKey);
     void RemoveFavourite(Guid userKey, Guid nodeKey);
     void RemoveFavouritesByNodeKey(Guid nodeKey);
+    void RemoveFavouritesByUserKey(Guid userKey);
     void UpdateSortOrder(Guid userKey, IEnumerable<Guid> nodeKeys);
 }
 
@@ -67,6 +68,15 @@ public class FavouritesRepository : IFavouritesRepository
         scope.Database.Execute(
             $"DELETE FROM {Favourite.TableName} WHERE nodeKey = @0",
             nodeKey);
+        scope.Complete();
+    }
+
+    public void RemoveFavouritesByUserKey(Guid userKey)
+    {
+        using var scope = _scopeProvider.CreateScope();
+        scope.Database.Execute(
+            $"DELETE FROM {Favourite.TableName} WHERE userKey = @0",
+            userKey);
         scope.Complete();
     }
 
