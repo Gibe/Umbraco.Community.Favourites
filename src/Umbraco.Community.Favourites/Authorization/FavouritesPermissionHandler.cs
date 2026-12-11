@@ -15,9 +15,6 @@ public class FavouritesPermissionHandler : AuthorizationHandler<FavouritesPermis
     private readonly IBackOfficeSecurityAccessor _backOfficeSecurityAccessor;
     private readonly IServiceScopeFactory _scopeFactory;
 
-    // Handlers must stay singletons: ASP.NET injects every handler into IAuthorizationService, so a scoped one
-    // makes that scoped too and Umbraco's own singleton authorizers then fail to start. IUserDataService is
-    // scoped, so it is resolved from a short-lived scope per check instead of being injected.
     public FavouritesPermissionHandler(
         IBackOfficeSecurityAccessor backOfficeSecurityAccessor,
         IServiceScopeFactory scopeFactory)
@@ -30,13 +27,11 @@ public class FavouritesPermissionHandler : AuthorizationHandler<FavouritesPermis
     {
         var user = _backOfficeSecurityAccessor.BackOfficeSecurity?.CurrentUser;
 
-        // The group permission is the admin gate: a user in several groups is allowed if any one of them grants it
         if (user is null || !user.Groups.Any(g => g.Permissions?.Contains(Constants.PermissionVerb) == true))
         {
             return;
         }
 
-        // The user can then opt out themselves. No entry means they haven't, so Favourites stays on
         if (await HasOptedOutAsync(user.Key))
         {
             return;
