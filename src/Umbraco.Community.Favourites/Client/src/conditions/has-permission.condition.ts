@@ -22,7 +22,7 @@ export default class HasPermissionCondition
   implements UmbExtensionCondition
 {
   #host: UmbControllerHost;
-  #hasVerb = false;
+  #hasPermission = false;
   #loadStarted = false;
   // Undefined until the preference has loaded, so opted-out users never see a flash of enabled actions
   // that would fire requests the server rejects with 403
@@ -42,7 +42,7 @@ export default class HasPermissionCondition
 
     this.consumeContext(UMB_CURRENT_USER_CONTEXT, (context) => {
       this.observe(context?.fallbackPermissions, (permissions) => {
-        this.#hasVerb = permissions?.includes(FAVOURITES_USE_PERMISSION_VERB) ?? false;
+        this.#hasPermission = permissions?.includes(FAVOURITES_USE_PERMISSION_VERB) ?? false;
         this.#update();
         this.#loadPreference();
       });
@@ -53,7 +53,7 @@ export default class HasPermissionCondition
 
   // Only worth asking once we know the user's group grants Favourites at all
   #loadPreference() {
-    if (!this.#hasVerb || this.#loadStarted) {
+    if (!this.#hasPermission || this.#loadStarted) {
       return;
     }
 
@@ -70,7 +70,7 @@ export default class HasPermissionCondition
   }
 
   #update() {
-    this.permitted = this.#hasVerb && this.#optedIn === true;
+    this.permitted = this.#hasPermission && this.#optedIn === true;
   }
 
   override destroy() {
