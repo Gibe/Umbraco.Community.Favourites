@@ -24,6 +24,7 @@ namespace Favourites.Composers
 
             builder.AddNotificationHandler<ContentMovedToRecycleBinNotification, ContentMovedToRecycleBinNotificationHandler>();
             builder.AddNotificationHandler<UserGroupSavingNotification, UserGroupSavingNotificationHandler>();
+            builder.AddNotificationHandler<UserDeletedNotification, UserDeletedNotificationHandler>();
 
             // Related documentation:
             // https://docs.umbraco.com/umbraco-cms/tutorials/creating-a-backoffice-api
