@@ -22,6 +22,19 @@ jobs:
       with:
         dotnet-version: 10.0.x
 
+    - name: Setup Node
+      uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+        cache-dependency-path: src/Umbraco.Community.Favourites/Client/package-lock.json
+
+    - name: Build client
+      working-directory: src/Umbraco.Community.Favourites/Client
+      run: |
+        npm ci
+        npm run build
+
     - name: Build & Pack
       run: dotnet pack src\Umbraco.Community.Favourites\Umbraco.Community.Favourites.csproj -c Release /p:Version=${{github.ref_name}}
 
