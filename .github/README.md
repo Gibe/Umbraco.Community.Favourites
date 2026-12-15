@@ -4,7 +4,7 @@
 [![NuGet](https://img.shields.io/nuget/vpre/Umbraco.Community.Favourites?color=0273B3)](https://www.nuget.org/packages/Umbraco.Community.Favourites)
 [![GitHub license](https://img.shields.io/github/license/Gibe/Umbraco.Community.Favourites?color=8AB803)](../LICENSE)
 
-Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS (v18) that lets editors pin and quickly navigate to their most-used content items. Favourites are stored per-user in the database and accessible via a dedicated sidebar panel in the Content section.
+Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS that lets editors pin and quickly navigate to their most-used content items. Favourites are stored per-user in the database and accessible via a dedicated sidebar panel in the Content section.
 
 ## Features
 
@@ -19,15 +19,31 @@ Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS (v18) tha
 
 ## Requirements
 
-- Umbraco CMS v18.x (not compatible with v17 or earlier)
+This release of the package is for Umbraco 18:
+
+- Umbraco CMS v18.x
 - .NET 10+
+
+For Umbraco 17 or 19, install the matching version of the package instead. See [Versioning](#versioning).
+
+## Versioning
+
+There is a separate release of the package for each supported version of Umbraco. The package's major version number matches the major version of Umbraco it is built for:
+
+| Package version | Umbraco version |
+| --------------- | --------------- |
+| 17.x            | 17.x            |
+| 18.x            | 18.x            |
+| 19.x            | 19.x            |
+
+Each release only supports its matching Umbraco version, so install the package version that matches your site. When you upgrade Umbraco to a new major version, upgrade the package to the matching major version too.
 
 ## Installation
 
 Add the package to an existing Umbraco website from NuGet:
 
 ```
-dotnet add package Umbraco.Community.Favourites
+dotnet add package Umbraco.Community.Favourites --version 18.*
 ```
 
 No further configuration is required. The package registers itself via an Umbraco composer and runs its database migrations automatically on startup.
