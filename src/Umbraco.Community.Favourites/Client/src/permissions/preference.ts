@@ -75,9 +75,7 @@ export async function setFavouritesPreference(
 
   window.dispatchEvent(new CustomEvent(FAVOURITES_PREFERENCE_CHANGED_EVENT, { detail: preference }));
 
-  if (enabled) {
-    window.dispatchEvent(new CustomEvent("favourites-updated"));
-  }
+  window.dispatchEvent(new CustomEvent("favourites-updated"));
 
   return preference;
 }
