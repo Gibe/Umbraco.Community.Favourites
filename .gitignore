@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Compiled backoffice client, built from src/Umbraco.Community.Favourites/Client
+src/Umbraco.Community.Favourites/wwwroot/App_Plugins/Favourites/
