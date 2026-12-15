@@ -15,8 +15,6 @@ import { getFavouritesPreference, type FavouritesPreference } from "../permissio
 
 export type HasPermissionConditionConfig = UmbConditionConfigBase<typeof HAS_PERMISSION_CONDITION_ALIAS>;
 
-// UX only - the API enforces the same rules server side.
-// Permitted when a user group grants the verb (admin gate) and the user hasn't opted out in their profile.
 export default class HasPermissionCondition
   extends UmbConditionBase<HasPermissionConditionConfig>
   implements UmbExtensionCondition
@@ -24,8 +22,6 @@ export default class HasPermissionCondition
   #host: UmbControllerHost;
   #hasPermission = false;
   #loadStarted = false;
-  // Undefined until the preference has loaded, so opted-out users never see a flash of enabled actions
-  // that would fire requests the server rejects with 403
   #optedIn: boolean | undefined;
 
   #onPreferenceChanged = (event: Event) => {
@@ -51,7 +47,6 @@ export default class HasPermissionCondition
     window.addEventListener(FAVOURITES_PREFERENCE_CHANGED_EVENT, this.#onPreferenceChanged);
   }
 
-  // Only worth asking once we know the user's group grants Favourites at all
   #loadPreference() {
     if (!this.#hasPermission || this.#loadStarted) {
       return;
@@ -60,8 +55,6 @@ export default class HasPermissionCondition
     this.#loadStarted = true;
 
     getFavouritesPreference(this.#host).then((preference) => {
-      // A change event that arrived while the lookup was in flight is newer than this result, so keep it.
-      // A failed lookup leaves the condition unpermitted rather than guessing.
       if (this.#optedIn === undefined && preference) {
         this.#optedIn = preference.enabled;
         this.#update();

@@ -11,7 +11,7 @@ import {
 @customElement("favourites-profile-app")
 export default class FavouritesProfileAppElement extends UmbElementMixin(LitElement) {
   @state()
-  private _hasVerb = false;
+  private _hasPermission = false;
 
   @state()
   private _preference?: FavouritesPreference;
@@ -24,7 +24,7 @@ export default class FavouritesProfileAppElement extends UmbElementMixin(LitElem
 
     this.consumeContext(UMB_CURRENT_USER_CONTEXT, (context) => {
       this.observe(context?.fallbackPermissions, (permissions) => {
-        this._hasVerb = permissions?.includes(FAVOURITES_USE_PERMISSION_VERB) ?? false;
+        this._hasPermission = permissions?.includes(FAVOURITES_USE_PERMISSION_VERB) ?? false;
       });
     });
 
@@ -42,8 +42,6 @@ export default class FavouritesProfileAppElement extends UmbElementMixin(LitElem
     if (updated) {
       this._preference = updated;
     } else {
-      // Save failed. The user already flipped the control, and Lit won't touch a binding whose value hasn't
-      // changed, so put the control back to what is actually stored explicitly
       toggle.checked = previous;
     }
 
@@ -51,8 +49,7 @@ export default class FavouritesProfileAppElement extends UmbElementMixin(LitElem
   }
 
   render() {
-    // Groups without the permission can't use Favourites at all, so there is nothing for the user to switch
-    if (!this._hasVerb || !this._preference) {
+    if (!this._hasPermission || !this._preference) {
       return nothing;
     }
 

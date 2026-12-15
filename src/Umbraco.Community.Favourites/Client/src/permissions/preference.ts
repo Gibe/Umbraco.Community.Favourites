@@ -8,22 +8,16 @@ import {
 } from "./constants.js";
 
 export interface FavouritesPreference {
-  // Missing entry means the user never opted out, so Favourites stays on
   enabled: boolean;
-  // Key of the existing user data entry, if there is one (needed to update it)
   key?: string;
 }
 
-// One lookup is shared by every condition and the profile panel (there can be a dozen instances at once),
-// and kept up to date by our own saves. The page reloads on login, so it can't outlive the current user.
 let cachedPreference: Promise<FavouritesPreference | undefined> | undefined;
 
-// Resolves to undefined when the lookup fails, so callers can tell "couldn't read it" apart from
-// "read it and there is no entry" (which means the user hasn't opted out)
 export function getFavouritesPreference(host: UmbControllerHost): Promise<FavouritesPreference | undefined> {
   cachedPreference ??= readFavouritesPreference(host).then((preference) => {
     if (!preference) {
-      // Don't cache a failure, so the next caller gets to retry
+      // Don't cache failures so the next caller retries
       cachedPreference = undefined;
     }
     return preference;
@@ -60,7 +54,6 @@ export async function setFavouritesPreference(
   enabled: boolean,
   key?: string,
 ): Promise<FavouritesPreference | undefined> {
-  // We choose the key when creating, so we always know it without having to read the entry back
   const entryKey = key ?? crypto.randomUUID();
   const body = {
     key: entryKey,
@@ -83,8 +76,6 @@ export async function setFavouritesPreference(
   window.dispatchEvent(new CustomEvent(FAVOURITES_PREFERENCE_CHANGED_EVENT, { detail: preference }));
 
   if (enabled) {
-    // The favourite-state conditions may have evaluated while opted out, when the API was returning 403,
-    // so they need to look again or an already-favourited document would show "Favourite" instead of "Unfavourite"
     window.dispatchEvent(new CustomEvent("favourites-updated"));
   }
 
