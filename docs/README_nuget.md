@@ -20,7 +20,7 @@ Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS (v19) tha
 ## Requirements
 
 - Umbraco CMS v19.x (not compatible with v18 or earlier)
-- .NET 10+
+- .NET 11+
 
 ## Installation
 
