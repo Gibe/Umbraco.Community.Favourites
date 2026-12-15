@@ -416,3 +416,6 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Compiled client bundle, built by "npm run build" in the Client folder (and by the release workflow)
+src/Umbraco.Community.Favourites/wwwroot/App_Plugins/Favourites/
