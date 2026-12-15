@@ -8,5 +8,9 @@ namespace Favourites
         public const string PermissionVerb = "Favourites.Use";
 
         public const string PolicyName = "FavouritesUse";
+
+        // Per-user opt-out, stored in Umbraco user data. Must match the constants in Client/src/permissions/constants.ts
+        public const string UserDataGroup = "Favourites";
+        public const string UserDataEnabledIdentifier = "Favourites.Enabled";
     }
 }

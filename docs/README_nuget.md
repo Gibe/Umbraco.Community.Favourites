@@ -19,13 +19,19 @@ Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS (v17) tha
 
 ## Requirements
 
-- Umbraco CMS v17.x (not compatible with v18 or later)
+This release of the package is for Umbraco 17:
+
+- Umbraco CMS v17.x
 - .NET 10+
+
+## Versioning
+
+There is a separate release of the package for each supported version of Umbraco. The package's major version number matches the major version of Umbraco it is built for: 17.x for Umbraco 17, 18.x for Umbraco 18 and 19.x for Umbraco 19. For Umbraco 18 or 19, install the matching version of the package instead.
 
 ## Installation
 
 ```
-dotnet add package Umbraco.Community.Favourites
+dotnet add package Umbraco.Community.Favourites --version 17.*
 ```
 
 No further configuration is required. The package registers itself via an Umbraco composer and runs its database migrations automatically on startup.
