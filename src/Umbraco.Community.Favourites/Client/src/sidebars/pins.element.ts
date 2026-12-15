@@ -9,6 +9,7 @@ import { UmbElementMixin } from "@umbraco-cms/backoffice/element-api";
 import { UMB_ACTION_EVENT_CONTEXT } from "@umbraco-cms/backoffice/action";
 import { UmbRequestReloadStructureForEntityEvent } from "@umbraco-cms/backoffice/entity-action";
 import { UMB_NOTIFICATION_CONTEXT } from "@umbraco-cms/backoffice/notification";
+import { UMB_EDIT_DOCUMENT_WORKSPACE_PATH_PATTERN } from "@umbraco-cms/backoffice/document";
 import { client } from "../api/client.gen.js";
 
 interface FavouriteItem {
@@ -16,6 +17,7 @@ interface FavouriteItem {
   nodeName: string;
   published: boolean;
   icon: string;
+  fullPath: string;
 }
 
 @customElement("favourites-pins")
@@ -79,13 +81,8 @@ export class Pins extends UmbElementMixin(LitElement) {
     this._loading = false;
   }
 
-  private _navigateToNode(nodeKey: string) {
-    window.history.pushState(
-      {},
-      "",
-      `/umbraco/section/content/workspace/document/edit/${nodeKey}`
-    );
-    window.dispatchEvent(new PopStateEvent("popstate"));
+  private _getEditPath(nodeKey: string) {
+    return UMB_EDIT_DOCUMENT_WORKSPACE_PATH_PATTERN.generateAbsolute({ unique: nodeKey });
   }
 
   private async _removeFavourite(e: Event, nodeKey: string) {
@@ -166,7 +163,8 @@ export class Pins extends UmbElementMixin(LitElement) {
           >
             <uui-menu-item
               label=${fav.nodeName}
-              @click-label=${() => this._navigateToNode(fav.nodeKey)}
+              title=${fav.fullPath || fav.nodeName}
+              href=${this._getEditPath(fav.nodeKey)}
               class=${fav.published ? "" : "draft"}
             >
               <umb-icon slot="icon" name="${fav.icon}"></umb-icon>

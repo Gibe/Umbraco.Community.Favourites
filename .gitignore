@@ -417,5 +417,5 @@ FodyWeavers.xsd
 *.msm
 *.msp
 
-# Compiled client bundle, built by "npm run build" in the Client folder (and by the release workflow)
+# Compiled backoffice client, built from src/Umbraco.Community.Favourites/Client
 src/Umbraco.Community.Favourites/wwwroot/App_Plugins/Favourites/

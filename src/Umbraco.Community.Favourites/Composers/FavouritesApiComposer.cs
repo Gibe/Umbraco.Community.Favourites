@@ -29,6 +29,7 @@ namespace Favourites.Composers
 
             builder.AddNotificationHandler<ContentMovedToRecycleBinNotification, ContentMovedToRecycleBinNotificationHandler>();
             builder.AddNotificationHandler<UserGroupSavingNotification, UserGroupSavingNotificationHandler>();
+            builder.AddNotificationHandler<UserDeletedNotification, UserDeletedNotificationHandler>();
 
             builder.Services.AddSingleton<IOperationIdHandler, CustomOperationHandler>();
 
