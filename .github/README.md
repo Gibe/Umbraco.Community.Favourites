@@ -4,7 +4,7 @@
 [![NuGet](https://img.shields.io/nuget/vpre/Umbraco.Community.Favourites?color=0273B3)](https://www.nuget.org/packages/Umbraco.Community.Favourites)
 [![GitHub license](https://img.shields.io/github/license/Gibe/Umbraco.Community.Favourites?color=8AB803)](../LICENSE)
 
-Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS (v17, v18 and v19) that lets editors pin and quickly navigate to their most-used content items. Favourites are stored per-user in the database and accessible via a dedicated sidebar panel in the Content section.
+Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS that lets editors pin and quickly navigate to their most-used content items. Favourites are stored per-user in the database and accessible via a dedicated sidebar panel in the Content section.
 
 ## Features
 
@@ -19,8 +19,12 @@ Umbraco.Community.Favourites is a backoffice extension for Umbraco CMS (v17, v18
 
 ## Requirements
 
-- Umbraco CMS v17, v18 or v19
-- The .NET version required by your version of Umbraco
+This release of the package is for Umbraco 18:
+
+- Umbraco CMS v18.x
+- .NET 10+
+
+For Umbraco 17 or 19, install the matching version of the package instead. See [Versioning](#versioning).
 
 ## Versioning
 
@@ -41,8 +45,6 @@ Add the package to an existing Umbraco website from NuGet:
 ```
 dotnet add package Umbraco.Community.Favourites --version 18.*
 ```
-
-Replace `18` with the major version of Umbraco your site is running.
 
 No further configuration is required. The package registers itself via an Umbraco composer and runs its database migrations automatically on startup.
 
