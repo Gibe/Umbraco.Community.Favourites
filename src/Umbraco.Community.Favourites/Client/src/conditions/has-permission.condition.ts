@@ -67,9 +67,13 @@ export default class HasPermissionCondition
     this.#loadStarted = true;
 
     getFavouritesPreference(this.#host).then((preference) => {
+      if (!preference) {
+        this.#loadStarted = false;
+        return;
+      }
+
       // A change event that arrived while the lookup was in flight is newer than this result, so keep it.
-      // A failed lookup leaves the condition unpermitted rather than guessing.
-      if (this.#optedIn === undefined && preference) {
+      if (this.#optedIn === undefined) {
         this.#optedIn = preference.enabled;
         this.#update();
       }
