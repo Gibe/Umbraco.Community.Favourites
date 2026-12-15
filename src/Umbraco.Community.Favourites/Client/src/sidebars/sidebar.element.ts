@@ -1,5 +1,4 @@
-import { LitElement } from 'lit';
-import { css, html, customElement, state } from '@umbraco-cms/backoffice/external/lit';
+import { LitElement, css, html, customElement, state } from '@umbraco-cms/backoffice/external/lit';
 import './pins.element.js';
 
 @customElement('favourites-menu-with-actions')

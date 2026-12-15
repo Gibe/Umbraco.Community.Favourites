@@ -1,7 +1,7 @@
 {
   "id": "Umbraco.Community.Favourites",
   "name": "Umbraco.Community.Favourites",
-  "version": "18.1.1",
+  "version": "19.0.0",
   "allowTelemetry": true,
   "extensions": [
     {

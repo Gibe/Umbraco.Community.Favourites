@@ -26,10 +26,13 @@ export default class IsNotFavouritedCondition
     super(host, args);
 
     this.consumeContext(UMB_ENTITY_CONTEXT, (ctx) => {
-      if (ctx) {
-        this._entityUnique = ctx.getUnique() ?? null;
-        this._evaluate();
+      if (!ctx) {
+        this.permitted = false;
+        return;
       }
+
+      this._entityUnique = ctx.getUnique() ?? null;
+      this._evaluate();
     });
 
     window.addEventListener("favourites-updated", this._boundRefresh);
